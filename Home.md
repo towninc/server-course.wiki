@@ -12,7 +12,7 @@
 
 ### [[1. kousoku AWSって？]]
 
-kousoku AWSって知っているかな？
+kousoku AWSというサービスがあってだな。
 
 ### [[2. WordPressを高速化してみよう]]
 
