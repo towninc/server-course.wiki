@@ -6,7 +6,7 @@
 
 ### [[2. 試しにWordPressを構築してみよう]]
 
-サーバーに世界で一番メジャーなCMS、WordPressをインストールして動かしてみよう。
+世界で一番メジャーなCMS、WordPressをインストールして動かしてみよう。
 
 ## kousoku AWS
 
