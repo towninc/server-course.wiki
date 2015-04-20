@@ -8,7 +8,7 @@
 
 世界で一番メジャーなCMS、WordPressをインストールして動かしてみよう。
 
----
+
 
 ## kousoku AWS
 
@@ -24,7 +24,7 @@ kousoku AWSというサービスがあってだな。
 
 サーバーの構成をどう保管して、継続的に更新する？　そう「Infrastructure as Code」だ。
 
----
+
 
 ## Bashで作業を自動化しよう
 
