@@ -12,7 +12,7 @@
 
 ## kousoku AWS
 
-### [[1. kousoku AWSって？]]
+### [[kousoku AWSって？]]
 
 kousoku AWSというサービスがあってだな。
 
