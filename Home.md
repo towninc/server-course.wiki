@@ -8,6 +8,8 @@
 
 世界で一番メジャーなCMS、WordPressをインストールして動かしてみよう。
 
+---
+
 ## kousoku AWS
 
 ### [[kousoku AWSって？]]
