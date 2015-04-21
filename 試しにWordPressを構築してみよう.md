@@ -14,7 +14,7 @@ https://ja.wordpress.org/
 
 もちろんAWS上でもWordPressをインストールして利用可能です。
 
-## では、実際にサーバーにログインしてWordPressをインストールしましょう
+## では、実際にWordPressをインストールしてみましょう
 
 １. まずはWordPressは PHPでうごくのでまずはPHPをインストールしましょう。パッケージのインストールには[yum](https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-yum.html)を使います
 
