@@ -1,4 +1,4 @@
-## まず、WordPressって？
+### まず、WordPressって？
 
 以下の公式サイトにもある通り、無料で使えるオープンソースのブログソフトウェアです。PHPで書かれていることもあり、プラグインによる拡張が用意なこともあり、オープン系のWeb業界ではかなり人気の高いソフトです。
 
@@ -12,7 +12,7 @@ https://ja.wordpress.org/
 
 弊社の[hack.aipo.com](http://hack.aipo.com)というサイトもAWS環境でWordPressをカスタマイズして運用しています。
 
-## では、実際にWordPressをインストールしてみましょう
+### では、実際にWordPressをインストールしてみましょう
 
 １. まずはWordPressは PHPでうごくのでまずはPHPをインストールしましょう。パッケージのインストールには[yum](https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-yum.html)を使います
 
