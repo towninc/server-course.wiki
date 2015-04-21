@@ -45,14 +45,61 @@ Nginxをインストールします。
 yum install nginx
 ```
 
-これでNginxをインストールできましたが、これだけではWordPressを動かすことはできません。
+WordPress関連のファイルの所有者がapacheになってしまっているので、nginxに変更します。
 
-WordPressはPHPで記述されたOSSなのでWebサーバーがPHPを実行できるようにする必要があります。
+```
+chown -R nginx: /var/www/html/
+```
 
-Apacheの場合、mod_phpというモジュールがPHPを実行してくれるのでPHPさえインストールしていれば動きますが、NginxにはこのようなモジュールがないのでPHPだけは外部のプロセスで実行する必要があります。
+次にnginxでPHPを実行できるようにします。
+
+Apacheの場合、mod_phpというモジュールがPHPを実行してくれるのでPHPさえインストールしていれば動きますが、Nginxの場合はPHPだけ外部のプロセスで実行する必要があります。
 
 そこで登場するのがPHP-FPMです。
 
 PHP-FPMはPHPのFastCGIと呼ばれる実装の１つで、PHPを実行する機能を持ったプロセスが常駐します。
 
 このプロセスに対してWebサーバーがPHPの処理だけを投げることでPHPの実行を可能にすることができます。
+
+PHP-FPMをインストールしてみましょう。
+
+```
+yum install php54-fpm
+```
+
+PHP-FPMを起動し、自動起動を有効にしておきます。
+
+```
+service php-fpm start
+chkconfig php-fpm on
+```
+
+PHP-FPMはデフォルトでApacheと連動する設定になっているので、Nginxで設定するための設定に書き換えましょう。
+
+```
+vim /etc/php-fpm.d/www.conf
+```
+
+以下の部分のapacheをnginxに書き換えます。
+
+```
+; Unix user/group of processes
+; Note: The user is mandatory. If the group is not set, the default user's group
+;       will be used.
+; RPM: apache Choosed to be able to access some dir as httpd
+user = apache
+; RPM: Keep a group allowed to write in log dir.
+group = apache
+```
+
+↓
+
+```
+; Unix user/group of processes
+; Note: The user is mandatory. If the group is not set, the default user's group
+;       will be used.
+; RPM: apache Choosed to be able to access some dir as httpd
+user = nginx
+; RPM: Keep a group allowed to write in log dir.
+group = nginx
+```
