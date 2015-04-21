@@ -26,7 +26,7 @@ http://tools.pingdom.com/fpt/
 
 このLoad Timeを短くすることを目標に高速化していきます。
 
-### 高速化その１：Nginx　+ PHP-FPM構成に変更する
+### 高速化その１：Nginx　+ PHP-FPM構成に変更しよう
 
 Apacheよりも高速化することを期待できるNginx + PHP-FPM構成への変更に挑戦してみましょう。　
 
@@ -86,7 +86,7 @@ tail /var/log/nginx/error.log
 
 nginxのエラーログを見ることができます。エラーログからどこが問題なのかを見つけてみましょう。
 
-### 高速化その２：データベースをPercona MySQLに変更する
+### 高速化その２：データベースをPercona MySQLに変更しよう
 
 Percona MySQLはMySQLの派生プロダクトです。
  
@@ -94,16 +94,20 @@ Percona MySQLはMySQLの派生プロダクトです。
 
 以下の手順でデータベースをMySQLからPercona MySQLに変更してみてください。
 
-1. MySQLからWordPressのデータを出力して保存する
+1. MySQLからWordPressのデータベースを出力して保存する
 
 2. MySQLをアンインストールする
 
 3. Percona MySQLをインストールする
 
-4. Percona MySQLに出力しておいてデータを流し込む
+4. Percona MySQLに出力しておいてデータを流し込む(既存のWordPressデータベースは削除)
 
 以下が参考になります。
 
 http://phpspot.net/php/pgmysqldump%E3%81%A7%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%EF%BC%86%E5%BE%A9%E5%85%83.html
 
 http://hack.aipo.com/archives/1885/
+
+### 高速化の結果を見てみよう
+
+高速化を行う前と同じようにpingdomでトップページのLoad Timeを計測して、結果を比較してみましょう。
