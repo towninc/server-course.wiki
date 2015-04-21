@@ -61,7 +61,12 @@ chown -R apache: /var/www/html/
 WordPressのインストーラはかなり優秀なのでデータベース接続に成功すれば後は画面の指示に従うだけでWordPressのインストールできるはずです。
 
 
+６．次回出社時のためにサーバー起動時に自動的にWordPressが立ち上がるようにサービスの自動起動の設定をします。
 
+```
+chkconfig mysqld on
+chkconfig httpd on
+```
 
 
 
