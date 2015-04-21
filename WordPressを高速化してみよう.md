@@ -76,6 +76,14 @@ chkconfig php-fpm on
 
 PHP-FPMはデフォルトでApacheと連動する設定になっているので、Nginxで設定するための設定に書き換えましょう。
 
+まず設定ファイルのバックアップを取ります。設定ファイルを書き間違えて元に戻せなくなると問題なので、設定ファイルをいじるときはバックアップを取るようにしましょう。
+
+```
+cp /etc/php-fpm.d/{www.conf,www.conf.original}
+```
+
+設定ファイルを編集します。
+
 ```
 vim /etc/php-fpm.d/www.conf
 ```
@@ -103,3 +111,12 @@ user = nginx
 ; RPM: Keep a group allowed to write in log dir.
 group = nginx
 ```
+
+PHP-FPMを再起動します。設定ファイルを編集した場合、基本的にはプロセスの再起動が必要になります。
+
+```
+service php-fpm restart
+```
+
+これでPHP-FPMの準備はできたので、nginxの設定を行います。
+
