@@ -85,3 +85,25 @@ tail /var/log/nginx/error.log
 ```
 
 nginxのエラーログを見ることができます。エラーログからどこが問題なのかを見つけてみましょう。
+
+### 高速化その２：データベースをPercona MySQLに変更する
+
+Percona MySQLはMySQLの派生プロダクトです。
+ 
+通常のMySQLに比べ高負荷時のパフォーマンスに優れているとされています。 
+
+以下の手順でデータベースをMySQLからPercona MySQLに変更してみてください。
+
+1. MySQLからWordPressのデータを出力して保存する
+
+2. MySQLをアンインストールする
+
+3. Percona MySQLをインストールする
+
+4. Percona MySQLに出力しておいてデータを流し込む
+
+以下が参考になります。
+
+http://phpspot.net/php/pgmysqldump%E3%81%A7%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%EF%BC%86%E5%BE%A9%E5%85%83.html
+
+http://hack.aipo.com/archives/1885/
