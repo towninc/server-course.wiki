@@ -111,3 +111,19 @@ http://hack.aipo.com/archives/1885/
 ### 高速化の結果を見てみよう
 
 高速化を行う前と同じようにpingdomでトップページのLoad Timeを計測して、結果を比較してみましょう。
+
+### 高速化その３：さらに問題を分析して高速化してみよう
+
+GooglePageInsightを使って、遅くなっている原因を分析してみましょう。
+
+https://developers.google.com/speed/pagespeed/insights/?hl=ja
+
+トップページのURLを入力して分析します。
+
+分析結果からさらに高速化できそうな部分を見つけてNginxの設定を変更してみましょう。
+
+以下のページも参考にしてみてください。
+
+http://server-setting.info/centos/apache-nginx-6-gzip-use.html
+
+http://tactosh.com/2014/02/nginx-proxy-cache-fastcgi-cache/
