@@ -14,13 +14,6 @@ WordPressに全くデータが入っていない状態で速度を測っても�
 
 http://nelog.jp/theme-test-data-ja
 
-インポートがうまくいかない場合は、以下を実行してみてください。
-
-```
-yum install php-xml
-service httpd restart
-```
-
 インポートが成功するとWordPressにテスト用の記事が作成されます。
 
 この状態でpingdomというツールを使い速度を計測します。
@@ -33,9 +26,33 @@ http://tools.pingdom.com/fpt/
 
 このLoad Timeを短くすることを目標に高速化していきます。
 
-### 高速化その１：WebサーバーをNginxにする
+### 高速化その１：Nginx + PHP-FPM構成に変更する
 
-WebサーバーをApacheからNginxに変更してみましょう。
+まずはWebサーバーをApacheからNginxに変更してみましょう。
 
 Nginxは静的なファイルの高速配信に優れたWebサーバーソフトウェアです。
 
+まずは現状のWebサーバーであるApacheを停止しておきましょう。
+
+```
+service httpd stop
+chkconfig httpd off
+```
+
+Nginxをインストールします。
+
+```
+yum install nginx
+```
+
+これでNginxをインストールできましたが、これだけではWordPressを動かすことはできません。
+
+WordPressはPHPで記述されたOSSなのでWebサーバーがPHPを実行できるようにする必要があります。
+
+Apacheの場合、mod_phpというモジュールがPHPを実行してくれるのでPHPさえインストールしていれば動きますが、NginxにはこのようなモジュールがないのでPHPだけは外部のプロセスで実行する必要があります。
+
+そこで登場するのがPHP-FPMです。
+
+PHP-FPMはPHPのFastCGIと呼ばれる実装の１つで、PHPを実行する機能を持ったプロセスが常駐します。
+
+このプロセスに対してWebサーバーがPHPの処理だけを投げることでPHPの実行を可能にすることができます。
