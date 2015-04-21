@@ -1,0 +1,67 @@
+１. まずはWordPressは PHPでうごくのでまずはPHPをインストールしましょう。パッケージのインストールには[yum](https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-yum.html)を使います
+
+```
+yum install httpd24 php54 php54-mysql php54-mbstring php54-xml
+service httpd start
+```
+
+２. ブラウザを開いて http://{サーバーのPublicIP}/ にアクセスしてみましょう。
+
+Amazon Linux AMI Test Page
+
+というページが出ていれば大丈夫です。
+
+３. 次にデータベースサーバーをインストールしましょう。WordPressはMySQLに標準で対応しているので今回はMySQLを使います。
+
+```
+yum install mysql-server
+service mysqld start
+```
+
+４. WordPress用のデータベースを作りましょう。 まずはMySQLコンソールを起動します
+
+```
+mysql
+```
+
+MySQLのコンソールが開くと入力待ちの行に「mysql> 」と表示されます。
+ちょっと呪文めいてますがとりあえず下記の3コマンドを打ち込んでみてください
+
+```
+CREATE DATABASE wordpress charset utf8;
+GRANT ALL PRIVILEGES ON wordpress.* TO "wpuser"@"localhost" IDENTIFIED BY "himitsu";
+FLUSH PRIVILEGES;
+```
+
+軽く解説すると
+(1行目) wordpressという名前のデータベースを作成します。
+(2行目) データベース「wordpress」にフルアクセスできる「wpuser」というアカウントを作成してパスワードを「himitsu」とします
+(3行目) 2行目のコマンド内容をMySQLに反映させます。
+
+最後までコマンドが成功したらMySQLコンソールを終了します。
+
+```
+\q
+```
+
+５. WordPressをインストールします。まずは下記のコマンドでWordPressのパッケージをダウンロード、展開します。
+
+```
+cd /usr/local/src
+wget https://ja.wordpress.org/wordpress-4.1.1-ja.tar.gz
+tar -zxvf wordpress-4.1.1-ja.tar.gz 
+mv wordpress/* /var/www/html/
+chown -R apache: /var/www/html/
+```
+
+もう一度ブラウザを開いて http://{サーバーのPublicIP}/ にアクセスしてみましょう。今度はWordPressのインストール開始画面が表示されます。
+
+「さあ、始めましょう」ボタンをクリックしたら、データベース名、ユーザー名、パスワードを手順４. で設定した内容を元に入力します。
+
+WordPressのインストーラはかなり優秀なのでデータベース接続に成功すれば後は画面の指示に従うだけでWordPressのインストールできるはずです。
+
+
+
+
+
+
