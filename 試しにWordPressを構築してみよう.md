@@ -84,5 +84,12 @@ chkconfig mysqld on
 chkconfig httpd on
 ```
 
+なお、次回出社時にサーバーを起動するとサーバーのIPアドレスが変わっているかと思います。これはAWS独特の仕様で本番環境ではIPアドレスを固定するためにElasticIP（有料）を使っています。皆さんに使っていただいているサーバーはIPが固定されていないため、大変申し訳無いのですがサーバーを起動した直後にMySQLコンソールから下記のクエリを実行してWordPressのサイトURLを変更していただきますようお願い致します。
+
+```
+UPDATE wp_options SET option_value='http://{新しいPublicIP}' WHERE option_name='home' ;
+UPDATE wp_options SET option_value='http://{新しいPublicIP}' WHERE option_name='siteurl';
+```
+
 
 
