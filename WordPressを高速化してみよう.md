@@ -72,7 +72,7 @@ http://qiita.com/castaneai/items/0d1060823a9d96da3122
 
 http://webkaru.net/linux/php-fpm-install/
 
-Linuxでは設定ファイルなどの編集を行う際に、vimというエディタを用います。
+設定ファイルなどの編集を行う際は、vimというエディタを用います。
 
 vimの操作方法については以下を参考にしてください。
 
