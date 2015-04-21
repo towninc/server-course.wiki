@@ -10,9 +10,7 @@ https://ja.wordpress.org/
 国内の多くのレンタルサーバーにはWordPressがそのまま使えるオプションが入っていますし、
 実際にCI事業部でもWordPressで作成したサイトの保守・運用を複数行っています。
 
-
-
-もちろんAWS上でもWordPressをインストールして利用可能です。
+弊社の[hack.aipo.com](http://hack.aipo.com)というサイトもAWS環境でWordPressをカスタマイズして運用しています。
 
 ## では、実際にWordPressをインストールしてみましょう
 
