@@ -120,6 +120,8 @@ GooglePageInsightを使って、遅くなっている原因を分析してみま
 
 https://developers.google.com/speed/pagespeed/insights/?hl=ja
 
+![GooglePageInsight](http://capture.heartrails.com/200x150/border?https://developers.google.com/speed/pagespeed/insights/?hl=ja)
+
 トップページのURLを入力して分析します。
 
 分析結果からさらに高速化できそうな部分を見つけてNginxの設定を変更してみましょう。
