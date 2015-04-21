@@ -20,6 +20,8 @@ http://nelog.jp/theme-test-data-ja
 
 http://tools.pingdom.com/fpt/
 
+![pingdom](http://capture.heartrails.com/200x150/border?http://tools.pingdom.com/fpt/)
+
 フロントエンドのトップページ(ブログ記事一覧の画面)のURLをフォームに入力して「Test Now」をクリックしてください。
 
 しばらく待つと計測値が出るので「Load Time」をメモしておきましょう。
