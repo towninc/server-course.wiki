@@ -1,3 +1,19 @@
+## まず、WordPressって？
+
+以下の公式サイトにもある通り、無料で使えるオープンソースのブログです。PHPで書かれていることもあり、プラグインによる拡張が用意なこともあり、オープン系のWeb業界ではかなり人気の高いソフトです。ブログというと日記やニュース記事といった印象が強いかもしれませんが、企業のコーポレートサイトやサービスのランディングページなど、いわゆる「Webコンテンツ」を作成、公開するツールとしても広く使われています。
+
+■ WordPress公式サイト
+https://ja.wordpress.org/
+
+国内の多くのレンタルサーバーにはWordPressがそのまま使えるオプションが入っていますし、
+実際にCI事業部でもWordPressで作成したサイトの保守・運用を複数行っています。
+
+
+
+もちろんAWS上でもWordPressをインストールして利用可能です。
+
+## では、実際にサーバーにログインしてWordPressをインストールしましょう
+
 １. まずはWordPressは PHPでうごくのでまずはPHPをインストールしましょう。パッケージのインストールには[yum](https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-yum.html)を使います
 
 ```
