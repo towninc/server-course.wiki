@@ -26,32 +26,19 @@ http://tools.pingdom.com/fpt/
 
 このLoad Timeを短くすることを目標に高速化していきます。
 
-### 高速化その１：Nginx + PHP-FPM構成に変更する
+### 高速化その１：Nginx　+ PHP-FPM構成に変更する
 
-まずはWebサーバーをApacheからNginxに変更してみましょう。
+Apacheよりも高速化することを期待できるNginx + PHP-FPM構成への変更に挑戦してみましょう。　
+
+#### Nginxのインストール
 
 Nginxは静的なファイルの高速配信に優れたWebサーバーソフトウェアです。
 
-まずは現状のWebサーバーであるApacheを停止しておきましょう。
+Apacheの代わりとして用います。
 
-```
-service httpd stop
-chkconfig httpd off
-```
+yumでインストールすることができるので、インストールしてみてください。
 
-Nginxをインストールします。
-
-```
-yum install nginx
-```
-
-WordPress関連のファイルの所有者がapacheになってしまっているので、nginxに変更します。
-
-```
-chown -R nginx: /var/www/html/
-```
-
-次にnginxでPHPを実行できるようにします。
+#### PHP-FPMのインストール
 
 Apacheの場合、mod_phpというモジュールがPHPを実行してくれるのでPHPさえインストールしていれば動きますが、Nginxの場合はPHPだけ外部のプロセスで実行する必要があります。
 
@@ -61,62 +48,25 @@ PHP-FPMはPHPのFastCGIと呼ばれる実装の１つで、PHPを実行する機
 
 このプロセスに対してWebサーバーがPHPの処理だけを投げることでPHPの実行を可能にすることができます。
 
-PHP-FPMをインストールしてみましょう。
+PHP-FPMをyumでインストールしてみましょう。
 
-```
-yum install php54-fpm
-```
+※すでにインストールされているPHPのバージョンに合わせてください
 
-PHP-FPMを起動し、自動起動を有効にしておきます。
+#### Nginx + PHP-FPMでWordPressが動くように設定する
 
-```
-service php-fpm start
-chkconfig php-fpm on
-```
+Nginx + PHP-FPM構成でWordPressが正常に動作するよう、設定を行ってみましょう。
 
-PHP-FPMはデフォルトでApacheと連動する設定になっているので、Nginxで設定するための設定に書き換えましょう。
+以下の点に気をつけてください。
 
-まず設定ファイルのバックアップを取ります。設定ファイルを書き間違えて元に戻せなくなると問題なので、設定ファイルをいじるときはバックアップを取るようにしましょう。
+* Apacheを停止し、自動起動も無効にする
 
-```
-cp /etc/php-fpm.d/{www.conf,www.conf.original}
-```
+* NginxとPHP-FPMの自動起動を有効にする
 
-設定ファイルを編集します。
+* WordPressにWebアクセスして正常に動作することを確認する
 
-```
-vim /etc/php-fpm.d/www.conf
-```
+設定の仕方は以下が参考にしてみてください。
 
-以下の部分のapacheをnginxに書き換えます。
+http://heartbeats.jp/hbblog/2012/04/nginx04.html
 
-```
-; Unix user/group of processes
-; Note: The user is mandatory. If the group is not set, the default user's group
-;       will be used.
-; RPM: apache Choosed to be able to access some dir as httpd
-user = apache
-; RPM: Keep a group allowed to write in log dir.
-group = apache
-```
-
-↓
-
-```
-; Unix user/group of processes
-; Note: The user is mandatory. If the group is not set, the default user's group
-;       will be used.
-; RPM: apache Choosed to be able to access some dir as httpd
-user = nginx
-; RPM: Keep a group allowed to write in log dir.
-group = nginx
-```
-
-PHP-FPMを再起動します。設定ファイルを編集した場合、基本的にはプロセスの再起動が必要になります。
-
-```
-service php-fpm restart
-```
-
-これでPHP-FPMの準備はできたので、nginxの設定を行います。
+http://qiita.com/monkick@github/items/610d1435d812beb853e2
 
