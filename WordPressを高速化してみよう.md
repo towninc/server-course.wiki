@@ -36,7 +36,7 @@ Nginxは静的なファイルの高速配信に優れたWebサーバーソフト
 
 Apacheの代わりとして用います。
 
-yumでインストールすることができるので、インストールしてみてください。
+yumでデフォルトのリポジトリからインストールすることができるので、インストールしてみてください。
 
 #### PHP-FPMのインストール
 
@@ -48,7 +48,7 @@ PHP-FPMはPHPのFastCGIと呼ばれる実装の１つで、PHPを実行する機
 
 このプロセスに対してWebサーバーがPHPの処理だけを投げることでPHPの実行を可能にすることができます。
 
-PHP-FPMをyumでインストールしてみましょう。
+PHP-FPMをyumでデフォルトのリポジトリからインストールしてみましょう。
 
 ※すでにインストールされているPHPのバージョンに合わせてください
 
@@ -64,9 +64,24 @@ Nginx + PHP-FPM構成でWordPressが正常に動作するよう、設定を行�
 
 * WordPressにWebアクセスして正常に動作することを確認する
 
-設定の仕方は以下が参考にしてみてください。
+設定の仕方は以下を参考にしてみてください。
 
 http://heartbeats.jp/hbblog/2012/04/nginx04.html
 
-http://qiita.com/monkick@github/items/610d1435d812beb853e2
+http://qiita.com/castaneai/items/0d1060823a9d96da3122
 
+http://webkaru.net/linux/php-fpm-install/
+
+Linuxでは設定ファイルなどの編集を行う際に、vimというエディタを用います。
+
+vimの操作方法については以下を参考にしてください。
+
+http://www15.ocn.ne.jp/~tusr/vim/vim_text0.html
+
+Nginx + PHP-FPMの設定が上手くいかない場合は、以下のコマンドを実行してみてください。
+
+```
+tail /var/log/nginx/error.log
+```
+
+nginxのエラーログを見ることができます。エラーログからどこが問題なのかを見つけてみましょう。
