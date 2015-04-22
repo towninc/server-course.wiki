@@ -8,11 +8,11 @@ https://github.com/itamae-kitchen/itamae
 Ansible<br />
 http://www.ansible.com/home
 
-などがありますが、現在一番メジャーなのがChefですのでこれを使ってみましょう。
+などがありますが、現在一番メジャーなのがChefです。
 
 ### Chefを実行する環境を作成しよう
 
-Chefの使い方は人によって色々あるため kousoku AWSでおこなってるやり方で環境を作成します。
+Chefの使い方は人によって色々あるため kousoku AWSで使っているやり方で環境を作成します。
 
 ```
 gem install --no-ri --no-rdoc chef knife-solo
@@ -21,10 +21,10 @@ cd /usr/local
 echo "ssl_verify_mode  :verify_peer" >> /usr/local/chef-repo/.chef/knife.rb
 ```
 
-Chefはリモートのサーバーに対してサーバーの設定をおこなっていくツールです。<br />
-もしChefで構築する用のサーバーがなかったら社員に作成してもらってください。
+Chefはリモートのサーバーに対してサーバーの設定をおこなうツールです。<br />
+もしChefで構築する用のサーバー（Chef実行サーバー）がなかったら社員に作成してもらってください。
 
-Chefで構築するサーバーに接続できるかSSHコマンドで確認してください。（ci-training.pemはSCPなどでサーバーに配置してください。）
+Chef実行サーバーに接続できるかSSHコマンドで確認してください。（ci-training.pemはSCPなどでサーバーに配置してください。）
 
 ```
 ssh -i /path/to/dir/ci-training.pem ec2-user@***.***.***.***
@@ -51,7 +51,7 @@ EOH
 ```
 
 これで準備は完了です。
-以下のコマンドで「site-cookbooks/wordpress/recipe/default.rb」がChefで構築するサーバーで実行されます。
+以下のコマンドで「site-cookbooks/wordpress/recipe/default.rb」の中に記述した内容がChef実行サーバーで実行されます。
 
 ```
 cd /usr/local/chef-repo
