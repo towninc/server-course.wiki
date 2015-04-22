@@ -70,6 +70,6 @@ knife solo cook ec2-user@***.***.***.*** nodes/wordpress.json -i /path/to/dir/ci
 
 参考サイト
 
-http://docs.chef.io/
-http://codezine.jp/article/detail/7767
-http://sourceforge.jp/magazine/14/03/05/090000
+* http://docs.chef.io/
+* http://codezine.jp/article/detail/7767
+* http://sourceforge.jp/magazine/14/03/05/090000
