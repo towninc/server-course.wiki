@@ -28,7 +28,7 @@ http://tools.pingdom.com/fpt/
 
 このLoad Timeを短くすることを目標に高速化していきます。
 
-### 高速化その１：Nginx　+ PHP-FPM構成に変更しよう
+### 課題: 高速化その１- Nginx　+ PHP-FPM構成に変更しよう
 
 Apacheよりも高速化することを期待できるNginx + PHP-FPM構成への変更に挑戦してみましょう。　
 
