@@ -44,7 +44,7 @@ knife cookbook create wordpress -o site-cookbooks
 cat <<EOH > nodes/wordpress.json
 {
   "run_list":[
-    "recipe[chef]"
+    "recipe[wordpress]"
   ]
 }
 EOH
