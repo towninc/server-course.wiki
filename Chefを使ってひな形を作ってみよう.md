@@ -60,6 +60,8 @@ knife solo cook ec2-user@***.***.***.*** nodes/wordpress.json -i /path/to/dir/ci
 
 ### 課題：高速化したWordPressをChefで構築してみよう
 
+---
+
 [[WordPressを高速化してみよう]]
 
 こちらで作成したWordPress環境をChefで書いて、作成してみよう。<br />
