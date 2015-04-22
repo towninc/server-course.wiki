@@ -21,12 +21,40 @@ cd /usr/local
 echo "ssl_verify_mode  :verify_peer" >> /usr/local/chef-repo/.chef/knife.rb
 ```
 
+Chefはリモートのサーバーに対してサーバーの設定をおこなっていくツールです。<br />
+もしChefで構築する用のサーバーがなかったら社員に作成してもらってください。
 
+Chefで構築するサーバーに接続できるかSSHコマンドで確認してください。（ci-training.pemはSCPなどでサーバーに配置してください。）
 
+```
+ssh -i /path/to/dir/ci-training.pem ec2-user@***.***.***.***
+```
 
+接続できたら以下のコマンドでChefを実行するための準備をおこないます。
 
+```
+knife solo prepare -i /path/to/dir/ci-training.pem ec2-user@***.***.***.***
+```
 
+wordpressという名前のクックブックを作成します。
 
+```
+cd chef-repo
+knife cookbook create wordpress -o site-cookbooks
+cat <<EOH > nodes/wordpress.json
+{
+  "run_list":[
+    "recipe[chef]"
+  ]
+}
+EOH
+```
 
+これで準備は完了です。
+以下のコマンドで「site-cookbooks/wordpress/recipe/default.rb」がChefで構築するサーバーで実行されます。
 
+```
+cd /usr/local/chef-repo
+knife solo cook ec2-user@***.***.***.*** nodes/wordpress.json -i /path/to/dir/ci-training.pem
+```
 
