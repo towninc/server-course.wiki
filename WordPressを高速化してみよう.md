@@ -28,7 +28,9 @@ http://tools.pingdom.com/fpt/
 
 このLoad Timeを短くすることを目標に高速化していきます。
 
-### 課題: 高速化その１- Nginx　+ PHP-FPM構成に変更しよう
+### 課題１：Nginx　+ PHP-FPM構成に変更して高速化しよう
+
+---
 
 Apacheよりも高速化することを期待できるNginx + PHP-FPM構成への変更に挑戦してみましょう。　
 
@@ -88,7 +90,7 @@ tail /var/log/nginx/error.log
 
 nginxのエラーログを見ることができます。エラーログからどこが問題なのかを見つけてみましょう。
 
-### 高速化その２：データベースをPercona MySQLに変更しよう
+### 課題２：データベースをPercona MySQLに変更して高速化しよう
 
 Percona MySQLはMySQLの派生プロダクトです。
  
@@ -114,7 +116,7 @@ http://hack.aipo.com/archives/1885/
 
 高速化を行う前と同じようにpingdomでトップページのLoad Timeを計測して、結果を比較してみましょう。
 
-### 高速化その３：さらに問題を分析して高速化してみよう
+### 課題３：さらに問題を分析して高速化してみよう
 
 GooglePageInsightを使って、遅くなっている原因を分析してみましょう。
 
