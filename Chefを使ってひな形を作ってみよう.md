@@ -58,3 +58,18 @@ cd /usr/local/chef-repo
 knife solo cook ec2-user@***.***.***.*** nodes/wordpress.json -i /path/to/dir/ci-training.pem
 ```
 
+### 課題：高速化したWordPressをChefで構築してみよう
+
+[[WordPressを高速化してみよう]]
+
+こちらで作成したWordPress環境をChefで書いて、作成してみよう。<br />
+なお、以下をご注意ください。
+
+* 設定ファイルはテンプレートにする
+* 冪等性のある記述にする（何度実行しても同じ結果になること）
+
+参考サイト
+
+http://docs.chef.io/
+http://codezine.jp/article/detail/7767
+http://sourceforge.jp/magazine/14/03/05/090000
