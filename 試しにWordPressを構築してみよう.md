@@ -40,18 +40,14 @@ FLUSH PRIVILEGES;
 (2行目) データベース「wordpress」にフルアクセスできる「wpuser」というアカウントを作成してパスワードを「himitsu」とします
 (3行目) 2行目のコマンド内容をMySQLに反映させます。
 
-最後までコマンドが成功したらMySQLコンソールを終了します。
-
-```
-\q
-```
+最後までコマンドが成功したらMySQLコンソールを終了してください。
 
 ５. WordPressをインストールします。まずは下記のコマンドでWordPressのパッケージをダウンロード、展開します。
 
 ```
 cd /usr/local/src
-wget https://ja.wordpress.org/wordpress-4.1.1-ja.tar.gz
-tar -zxvf wordpress-4.1.1-ja.tar.gz 
+wget https://wordpress.org/latest.tar.gz
+tar -zxvf latest.tar.gz
 mv wordpress/* /var/www/html/
 chown -R apache: /var/www/html/
 ```
@@ -76,6 +72,5 @@ chkconfig httpd on
 UPDATE wp_options SET option_value='http://{新しいPublicIP}' WHERE option_name='home' ;
 UPDATE wp_options SET option_value='http://{新しいPublicIP}' WHERE option_name='siteurl';
 ```
-
 
 
