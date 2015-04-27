@@ -24,16 +24,24 @@ echo "ssl_verify_mode  :verify_peer" >> /usr/local/chef-repo/.chef/knife.rb
 Chefはリモートのサーバーに対してサーバーの設定をおこなうツールです。<br />
 もしChefで構築する用のサーバー（Chef実行サーバー）がなかったら社員に作成してもらってください。
 
+Chef実行サーバーにログインし、PrivateIPを取得します。
+
+```
+ssh -i ci-training.pem ec2-user@{Chef実行サーバーのPublicIP}
+curl http://169.254.169.254/latest/meta-data/local-ipv4
+```
+
+で表示されるIPアドレスがPrivateIPです。
 Chef実行サーバーに接続できるかSSHコマンドで確認してください。（ci-training.pemはSCPなどでサーバーに配置してください。）
 
 ```
-ssh -i /path/to/dir/ci-training.pem ec2-user@***.***.***.***
+ssh -i /path/to/dir/ci-training.pem ec2-user@{Chef実行サーバーのPrivateIP}
 ```
 
 接続できたら以下のコマンドでChefを実行するための準備をおこないます。
 
 ```
-knife solo prepare -i /path/to/dir/ci-training.pem ec2-user@***.***.***.***
+knife solo prepare -i /path/to/dir/ci-training.pem ec2-user@{Chef実行サーバーのPrivateIP}
 ```
 
 wordpressという名前のクックブックを作成します。
