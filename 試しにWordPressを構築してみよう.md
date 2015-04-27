@@ -14,7 +14,13 @@ https://ja.wordpress.org/
 
 ### では、実際にWordPressをインストールしてみましょう
 
-１. まずはWordPressは PHPでうごくのでまずはPHPをインストールしましょう。パッケージのインストールには[yum](https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-yum.html)を使って、Apache httpd 2.4、PHP 5.4 をインストールして httpd を起動してください。
+#### ApacheとPHPをインストールしましょう
+
+まずはWordPressは PHPでうごくのでまずはPHPをインストールしましょう。
+
+パッケージのインストールには[yum](https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-yum.html)を使ってください。
+
+Apache httpd 2.4、PHP 5.4 をインストールして httpd を起動してください。
 
 ２. ブラウザを開いて http://{サーバーのPublicIP}/ にアクセスしてみましょう。
 
