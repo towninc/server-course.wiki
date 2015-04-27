@@ -16,8 +16,6 @@
 
 世界で一番メジャーなCMS、WordPressをインストールして動かしてみよう。
 
-
-
 ## kousoku AWS
 
 ### [[kousoku AWSって？]]
@@ -28,7 +26,7 @@ kousoku AWSというサービスがあってだな。
 
 せっかくOSSを提供するならチューニングされていて快適な方が良い、高速化してみよう。
 
-## Chef (Infrastructure as Code)
+## ２日目：Chef (Infrastructure as Code)
 
 ### [[Chefって？]]
 
@@ -42,7 +40,7 @@ Chefは記述が非常に冗長でBashで書くより非常に手間がかかる
 そのため使うべきポイントは正確に見極めましょう。
 
 
-## Bashで作業を自動化しよう
+## ３日目：Bashで作業を自動化しよう
 
 ### [[Bashって？]]
 
