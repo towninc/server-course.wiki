@@ -14,7 +14,7 @@ https://ja.wordpress.org/
 
 ### では、実際にWordPressをインストールしてみましょう
 
-#### ApacheとPHPをインストールしましょう
+#### １．ApacheとPHPをインストールしましょう
 
 まずはWordPressは PHPでうごくのでまずはPHPをインストールしましょう。
 
@@ -22,15 +22,29 @@ https://ja.wordpress.org/
 
 Apache httpd 2.4、PHP 5.4 をインストールして httpd を起動してください。
 
-２. ブラウザを開いて http://{サーバーのPublicIP}/ にアクセスしてみましょう。
+#### ２．httpdの動作確認
 
+ブラウザを開いて http://{サーバーのPublicIP}/ にアクセスしてみましょう。
+
+```
 Amazon Linux AMI Test Page
+```
 
 というページが出ていれば大丈夫です。
 
-３. 次にデータベースサーバーをインストールしましょう。WordPressはMySQLに標準で対応しているので今回はMySQLを使います。こちらもyumを使ってMySQLをインストールし、起動してください。
+#### ３．MySQLのインストール
 
-４. WordPress用のデータベースを作りましょう。 mysqlコマンドにてrootユーザーで接続してください。
+次にデータベースサーバーをインストールしましょう。
+
+WordPressはMySQLに標準で対応しているので今回はMySQLを使います。
+
+こちらもyumを使ってMySQLをインストールし、起動してください。
+
+#### ４. MySQLの設定
+
+WordPress用のデータベースを作りましょう。 
+
+mysqlコマンドにてrootユーザーで接続してください。
 
 MySQLのコンソールが開くと入力待ちの行に「mysql> 」と表示されます。
 ちょっと呪文めいてますがとりあえず下記の3コマンドを打ち込んでみてください
@@ -49,7 +63,11 @@ FLUSH PRIVILEGES;
 
 最後までコマンドが成功したらMySQLコンソールを終了してください。
 
-５. WordPressをインストールします。まずは下記のコマンドでWordPressのパッケージをダウンロード、展開します。
+#### ５. WordPressのインストール
+
+WordPressをインストールします。
+
+まずは下記のコマンドでWordPressのパッケージをダウンロード、展開します。
 
 ```
 cd /usr/local/src
@@ -65,8 +83,9 @@ chown -R apache: /var/www/html/
 
 WordPressのインストーラはかなり優秀なのでデータベース接続に成功すれば後は画面の指示に従うだけでWordPressのインストールできるはずです。
 
+#### ６．Apache、MySQLの自動起動設定
 
-６．次回出社時のためにサーバー起動時に自動的にWordPressが立ち上がるようにサービスの自動起動の設定をします。
+次回出社時のためにサーバー起動時に自動的にWordPressが立ち上がるようにサービスの自動起動の設定をします。
 
 ```
 chkconfig mysqld on
