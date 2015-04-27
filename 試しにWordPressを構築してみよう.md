@@ -22,7 +22,9 @@ https://ja.wordpress.org/
 
 Apache httpd 2.4、PHP 5.4 をインストールして httpd を起動してください。
 
+```
 ※ php54-mysql, php54-mbstring, php54-xml などが必要なので注意
+```
 
 #### ２．httpdの動作確認
 
