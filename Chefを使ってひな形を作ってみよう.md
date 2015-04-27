@@ -63,7 +63,7 @@ EOH
 
 ```
 cd /usr/local/chef-repo
-knife solo cook ec2-user@***.***.***.*** nodes/wordpress.json -i /path/to/dir/ci-training.pem
+knife solo cook ec2-user@{Chef実行サーバーのPrivateIP} nodes/wordpress.json -i /path/to/dir/ci-training.pem
 ```
 
 ### 課題：高速化したWordPressをChefで構築してみよう
