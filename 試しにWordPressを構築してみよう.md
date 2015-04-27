@@ -22,6 +22,8 @@ https://ja.wordpress.org/
 
 Apache httpd 2.4、PHP 5.4 をインストールして httpd を起動してください。
 
+※ php54-mysql, php54-mbstring, php54-xml などが必要なので注意
+
 #### ２．httpdの動作確認
 
 ブラウザを開いて http://{サーバーのPublicIP}/ にアクセスしてみましょう。
@@ -98,5 +100,4 @@ chkconfig httpd on
 UPDATE wp_options SET option_value='http://{新しいPublicIP}' WHERE option_name='home' ;
 UPDATE wp_options SET option_value='http://{新しいPublicIP}' WHERE option_name='siteurl';
 ```
-
 
