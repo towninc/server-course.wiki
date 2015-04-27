@@ -19,7 +19,7 @@ http://www.ansible.com/home
 
 ### Chefを実行する環境を作成しよう
 
-Chefの使い方は人によって色々あるため kousoku AWSで使っているやり方で環境を作成します。
+Chefの使い方は人によって色々ありますが kousoku AWSで使っているやり方で環境を作成します。
 
 ```
 gem install --no-ri --no-rdoc chef knife-solo
