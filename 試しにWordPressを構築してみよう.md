@@ -12,7 +12,7 @@ https://ja.wordpress.org/
 
 弊社の[hack.aipo.com](http://hack.aipo.com)というサイトもAWS環境でWordPressをカスタマイズして運用しています。
 
-### では、実際にWordPressをインストールしてみましょう
+### 実際にWordPressをインストールしてみましょう
 
 #### １．ApacheとPHPをインストールしましょう
 
