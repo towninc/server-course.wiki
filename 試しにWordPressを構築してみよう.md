@@ -23,10 +23,17 @@ https://ja.wordpress.org/
 Apache httpd 2.4、PHP 5.4 をインストールして httpd を起動してください。
 
 ```
-※ php54-mysql, php54-mbstring, php54-xml などが必要なので注意
+※ httpd24, php54-mysql, php54-mbstring, php54-xml などが必要なので注意
+※ httpd-2.2とコンフリクトする場合は yum remove httpd* を実行して古いApacheを削除しましょう
 ```
 
 #### ２．httpdの動作確認
+
+まずApacheを起動します
+
+```
+service httpd start
+```
 
 ブラウザを開いて http://{サーバーのPublicIP}/ にアクセスしてみましょう。
 
@@ -102,4 +109,3 @@ chkconfig httpd on
 UPDATE wp_options SET option_value='http://{新しいPublicIP}' WHERE option_name='home' ;
 UPDATE wp_options SET option_value='http://{新しいPublicIP}' WHERE option_name='siteurl';
 ```
-
