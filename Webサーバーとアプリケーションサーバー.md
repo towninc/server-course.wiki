@@ -9,6 +9,7 @@
 というものが出てきます。<br />
 例えばWordPressを構築した場合、
 
+|||
 |---|---|
 | Webサーバー | Apache, Nginx|
 | アプリケーションサーバー | mod_php + php, php-fpm|
