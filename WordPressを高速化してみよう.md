@@ -100,6 +100,8 @@ Percona MySQLはMySQLの派生プロダクトです。
 
 以下の手順でデータベースをMySQLからPercona MySQLに変更してみてください。
 
+※ バージョンは5.6系にしてください
+
 1. MySQLからWordPressのデータベースを出力して保存する
 
 2. MySQLをアンインストールする
