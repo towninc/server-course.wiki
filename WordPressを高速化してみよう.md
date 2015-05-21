@@ -102,13 +102,15 @@ Percona MySQLはMySQLの派生プロダクトです。
 
 ※ バージョンは5.6系にしてください
 
-1. MySQLからWordPressのデータベースを出力して保存する
+1. MySQLからWordPressのデータベースを出力して保存する（ダンプ）
 
 2. MySQLをアンインストールする
 
-3. Percona MySQLをインストールする
+3. MySQLのデータが入っているディレクトリを削除する(/var/lib/mysql)
 
-4. Percona MySQLに出力しておいてデータを流し込む(既存のWordPressデータベースは削除)
+4. Percona MySQLをインストールする
+
+5. Percona MySQLに出力したデータを流し込む
 
 以下が参考になります。
 
