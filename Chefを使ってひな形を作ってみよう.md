@@ -22,7 +22,7 @@ http://www.ansible.com/home
 Chefの使い方は人によって色々ありますが kousoku AWSで使っているやり方で環境を作成します。
 
 ```
-yum install ruby21 ruby21-devel
+yum install ruby21 ruby21-devel make gcc autoconf automake openssl-devel
 alternatives --set ruby /usr/bin/ruby2.1
 
 gem install --no-ri --no-rdoc chef knife-solo
