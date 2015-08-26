@@ -20,7 +20,12 @@ https://ja.wordpress.org/
 
 パッケージのインストールには[yum](https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-yum.html)を使ってください。
 
-Apache httpd 2.4、PHP 5.4 をインストールして httpd を起動してください。
+```
+yum install (インストールしたいパッケージ)
+```
+でインストールできます。
+
+Apache httpd 2.4、PHP 5.4 をインストールして下さい。
 
 ```
 ※ httpd24, php54-mysql, php54-mbstring, php54-xml などが必要なので注意
