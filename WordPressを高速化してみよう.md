@@ -103,20 +103,16 @@ Percona MySQLはMySQLの派生プロダクトです。
 ※ バージョンは5.6系にしてください
 
 1. MySQLからWordPressのデータベースを出力して保存する（ダンプ）
-
+参考：http://phpspot.net/php/pgmysqldump%E3%81%A7%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%EF%BC%86%E5%BE%A9%E5%85%83.html
 2. MySQLをアンインストールする
-
+参考：http://www.vpswordpress-admindocs.com/wp/trouble/mysql-04
 3. MySQLのデータが入っているディレクトリを削除する(/var/lib/mysql)
-
+```
+rm -rf /var/lib/mysql
+```
 4. Percona MySQLをインストールする
-
+参考：http://hack.aipo.com/archives/1885/
 5. Percona MySQLに出力したデータを流し込む
-
-以下が参考になります。
-
-http://phpspot.net/php/pgmysqldump%E3%81%A7%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%EF%BC%86%E5%BE%A9%E5%85%83.html
-
-http://hack.aipo.com/archives/1885/
 
 ### 高速化の結果を見てみよう
 
