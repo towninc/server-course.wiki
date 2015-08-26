@@ -60,9 +60,15 @@ yum install mysql-server
 MySQLをインストールし、　
 ```
 service mysqld start
+```
+```
 mysql
 ```
 で起動させてください。
+```
+mysql >
+```
+となれば成功です。
 
 #### ４. MySQLの設定
 
