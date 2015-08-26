@@ -124,7 +124,7 @@ mysql
 ```
 でmysqlを起動し、
 ```
-mysql> create database wordpress
+mysql> create database wordpress;
 mysql> GRANT ALL PRIVILEGES ON wordpress.* TO "wpuser"@"localhost" IDENTIFIED BY "himitsu";
 mysql> FLUSH PRIVILEGES;
 ```
