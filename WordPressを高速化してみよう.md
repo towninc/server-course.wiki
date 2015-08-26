@@ -125,6 +125,8 @@ mysql
 でmysqlを起動し、
 ```
 mysql> create database wordpress
+mysql> GRANT ALL PRIVILEGES ON wordpress.* TO "wpuser"@"localhost" IDENTIFIED BY "himitsu";
+mysql> FLUSH PRIVILEGES;
 ```
 で新しく`wordpress`というデータベースを作成します。
 そして、
@@ -134,6 +136,8 @@ Enter password: (Enter)
 ```
 でバックアップを復元します。
 
+- wordpressにログイン出来るかどうかを確認する。
+`http://{Public ip}`を入力してみて、wordpressの画面が表示されればokです。
 ### 高速化の結果を見てみよう
 
 高速化を行う前と同じようにpingdomでトップページのLoad Timeを計測して、結果を比較してみましょう。
