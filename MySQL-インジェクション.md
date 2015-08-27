@@ -26,12 +26,21 @@ SELECT * FROM user_info WHERE name = 'user1' AND password = 'user1';
 ```
 しかし、悪意あるユーザは以下のように入力します。
 ```
-$username : (任意の文字)
-$userpass : ' or 'A' = 'A
+$username : user1
+$userpass : ' OR 'A' = 'A
 ```
 すると、生成されるSQL文は以下のようなものになります。
 ```
-SELECT * FROM user_info WHERE name = '(任意の文字)' AND password = '' or 'A' = 'A';
+SELECT * FROM user_info WHERE name = 'user1' AND password = '' OR 'A' = 'A';
 ```
 
+入力値「'」を含ませることで、パスワードに関するWHERE句の条件式を一旦終わらせます。次にORを含ませると、`「'A' = 'A'」`のように必ず成り立つ式を入れます。
+
+これにより、`WHERE`句全体が常に`真`となり、正しいパスワードを入力せずにユーザー名「user1」としてログインすることが可能となってしまいます。
+
+もしも、自分のアカウントで勝手にログインされて、勝手に書き込みをされたり、何かを削除されてしまったら大変ですよね。
+
+以上はMySQLの一例に過ぎません。
+
+起こりうる危険に対して、何かしらの対策を講じる必要があることは分かって頂けたでしょうか？
 
