@@ -40,6 +40,8 @@ SELECT * FROM user_info WHERE name = 'user1' AND password = '' OR 'A' = 'A';
 
 これにより、`WHERE`句全体が常に`真`となり、正しいパスワードを入力せずにユーザー名「user1」としてログインすることが可能となってしまいます。
 
+![](https://s3-ap-northeast-1.amazonaws.com/ci-training/public/login_sql_injection_ex.png)
+
 もしも、自分のアカウントで勝手にログインされ、勝手に書き込みをされたり、何かを削除されてしまったら大変ですよね。
 
 以上はMySQLインジェクションの一例に過ぎません。
