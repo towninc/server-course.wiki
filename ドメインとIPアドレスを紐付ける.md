@@ -12,6 +12,8 @@
 
 ### ドメイン
 #### ドメイン=表札？
+ドメインは人間が分かりやすいようにローマ字で構成されています。IPアドレスが住所なら、ドメインは表札のようなものです。(http://www.interlink.or.jp/support/utility/koteiip_domain.html)
+
 例えば、
 ```
 http://123.456.789.123/
