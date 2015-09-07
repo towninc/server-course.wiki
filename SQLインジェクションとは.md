@@ -1,6 +1,6 @@
 脆弱性にも様々な種類がありますが、ここではMySQL インジェクションについて紹介します。
 
-### MySQL インジェクションとは
+### SQLインジェクションとは
 MySQLの仕組みを逆手に取り、意図しないSQL文が実行されてしまう脆弱性です。
 > http://blog.a-way-out.net/blog/2013/12/19/sql-injection-prevention/
 
