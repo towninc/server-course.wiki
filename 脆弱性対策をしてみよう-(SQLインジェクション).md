@@ -5,13 +5,16 @@
 #### 脆弱性のフォームの作り方 <br />
 - sshでログインします。<br />
 
-- apache,mysqlを起動させます。<br />
+- apache, mysqlを起動させます。<br />
 
-- 
+- WebサーバーのDocumentRootを「/var/www/html/」などにします。
+
 ```
 /var/www/html/
 ```
+
 にphpファイルを新規で作成し、以下のコードを書き、セーブします。
+
 ```
 <!doctype html>
 <html>
