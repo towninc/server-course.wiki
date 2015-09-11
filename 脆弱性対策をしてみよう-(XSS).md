@@ -7,7 +7,6 @@
 
 - apacheを起動させます。<br />
 
-- 
 ```
 /var/www/html/
 ```
