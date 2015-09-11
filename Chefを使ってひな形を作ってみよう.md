@@ -54,21 +54,23 @@ curl http://169.254.169.254/latest/meta-data/local-ipv4
 
 `空サーバー`に接続できるかSSHコマンドで確認してください。その際`ローカル`からリモートにSSHした際に用いていた鍵ファイルをオプションとして用いる必要があります。<br />
 
-`ci-training.pemをサーバに置く`
+`ci-training.pemを元サーバに置く`
 ```
-scp -i （scpするために必要な）ci-training.pem （サーバーに置くファイルとしての）ci-training.pem username@{`元サーバー`のpublicIP}:
+scp -i ci-training.pem ci-training.pem username@{元サーバーのpublicIP}:
 ```
+一つ目の`ci-training.pem`はscpを使うためのファイル、二つ目の`ci-training.pem`は`元サーバー`に置くファイルです。（同じ`.pem`ファイルを使っているので分かりづらいですね。）<br />
 `SSHで通信する`
 ```
-ssh -i /path/to/dir/ci-training.pem ec2-user@{`空サーバー`のPrivateIP}
+ssh -i /path/to/dir/ci-training.pem ec2-user@{空サーバーのPrivateIP}
 ```
 ログイン出来れば、サーバー間の通信は成功です。
-ここでは、単に通信できるかの確認なので、
+ここでは、単に通信できるかを確認したかったので、確認が出来れば`空サーバー`からログアウトして`元サーバー`に戻りましょう。
+
 #### `元サーバー`でChef実行の準備
 以下のコマンドでChefを実行するための準備をおこないます。
 
 ```
-knife solo prepare -i /path/to/dir/ci-training.pem ec2-user@{Chef実行サーバーのPrivateIP}
+knife solo prepare -i /path/to/dir/ci-training.pem ec2-user@{空サーバーのPrivateIP}
 ```
 
 wordpressという名前のクックブックを作成します。
@@ -85,13 +87,26 @@ cat <<EOH > nodes/wordpress.json
 EOH
 ```
 
-これで準備は完了です。
+#### 実行方法
 以下のコマンドで「site-cookbooks/wordpress/recipe/default.rb」の中に記述した内容がChef実行サーバーで実行されます。
-
 ```
 cd /usr/local/chef-repo
 knife solo cook ec2-user@{Chef実行サーバーのPrivateIP} nodes/wordpress.json -i /path/to/dir/ci-training.pem
 ```
+なので、default.rbに命令を書く必要があります。
+例えば、nginxをインストールしたければdefault.rbに
+```
+package 'nginx' do
+    action :install
+end
+```
+と書いて、
+```
+knife solo cook ec2-user@{Chef実行サーバーのPrivateIP} nodes/wordpress.json -i /path/to/dir/ci-training.pem
+```
+を実行すれば、`空サーバー`にnginxがインストールされます。
+
+
 
 ### 課題：高速化したWordPressをChefで構築してみよう
 
