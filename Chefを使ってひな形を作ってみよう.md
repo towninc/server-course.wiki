@@ -41,7 +41,7 @@ Chefはリモートのサーバーに対してサーバーの設定をおこな�
 
 #### PrivateIPの取得
 前述した通り、Chefを使って`元サーバー`からChefを実行して`空サーバー`に色々と入れるのですが、このサーバー間での通信をする必要があります。その際今まで使っていた`publicIP`ではなく、`PrivateIP`でないと通信できないので、`空サーバー`のPrivateIPを取得する必要があります。
-`ローカル`から`空サーバー`にログインし、PrivateIPを取得します。
+まずは`ローカル`から`空サーバー`にログインします。
 ```
 ssh -i ci-training.pem ec2-user@{空サーバーのPublicIP}
 ```
@@ -58,7 +58,7 @@ curl http://169.254.169.254/latest/meta-data/local-ipv4
 ```
 scp -i ci-training.pem ci-training.pem username@{元サーバーのpublicIP}:
 ```
-一つ目の`ci-training.pem`はscpを使うためのファイル、二つ目の`ci-training.pem`は`元サーバー`に置くファイルです。（同じ`.pem`ファイルを使っているので分かりづらいですね。）<br />
+一つ目の`ci-training.pem`はscpを使うための鍵ファイル、二つ目の`ci-training.pem`は`元サーバー`に置く鍵ファイルです。（同じ`.pem`ファイルを使っているので分かりづらいですね。）<br />
 `元サーバーからSSHで空サーバーに通信する`
 ややこしいのですが、通信できるかを確認したいので、`元サーバー`から以下のようにしてSSHしてみて下さい。
 ```
@@ -89,10 +89,10 @@ EOH
 ```
 
 #### 実行方法
-以下のコマンドで「site-cookbooks/wordpress/recipe/default.rb」の中に記述した内容がChef実行サーバーで実行されます。
+以下のコマンドで「site-cookbooks/wordpress/recipe/default.rb」の中に記述した内容が`空サーバー`で実行されます。
 ```
 cd /usr/local/chef-repo
-knife solo cook ec2-user@{Chef実行サーバーのPrivateIP} nodes/wordpress.json -i /path/to/dir/ci-training.pem
+knife solo cook ec2-user@{空サーバーのPrivateIP} nodes/wordpress.json -i /path/to/dir/ci-training.pem
 ```
 なので、default.rbに命令を書く必要があります。
 例えば、nginxをインストールしたければdefault.rbに
@@ -103,11 +103,9 @@ end
 ```
 と書いて、
 ```
-knife solo cook ec2-user@{Chef実行サーバーのPrivateIP} nodes/wordpress.json -i /path/to/dir/ci-training.pem
+knife solo cook ec2-user@{空サーバーのPrivateIP} nodes/wordpress.json -i /path/to/dir/ci-training.pem
 ```
 を実行すれば、`空サーバー`にnginxがインストールされます。
-
-
 
 ### 課題：高速化したWordPressをChefで構築してみよう
 
