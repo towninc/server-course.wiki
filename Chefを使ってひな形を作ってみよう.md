@@ -40,21 +40,32 @@ Chefはリモートのサーバーに対してサーバーの設定をおこな�
 もし空サーバーがなかったら社員さんに作成してもらってください。
 
 #### PrivateIPの取得
-前述した通り、Chefを使って`元サーバー`の
-ローカルから`空サーバー`にログインし、PrivateIPを取得します。
+前述した通り、Chefを使って`元サーバー`からChefを実行して`空サーバー`に色々と入れるのですが、このサーバー間での通信をする必要があります。その際今まで使っていた`publicIP`ではなく、`PrivateIP`でないと通信できないので、`空サーバー`のPrivateIPを取得する必要があります。
+`ローカル`から`空サーバー`にログインし、PrivateIPを取得します。
 ```
-ssh -i ci-training.pem ec2-user@{空サーバーの**PublicIP**}
+ssh -i ci-training.pem ec2-user@{空サーバーのPublicIP}
+```
+ログイン後以下のコマンドを打って、表示されるIPアドレスがPrivateIPです。
+```
 curl http://169.254.169.254/latest/meta-data/local-ipv4
 ```
 
-で表示されるIPアドレスがPrivateIPです。
-Chef実行サーバーに接続できるかSSHコマンドで確認してください。（ci-training.pemはSCPなどでサーバーに配置してください。）
+#### `元サーバー`と`空サーバー`が通信出来るかどうかを確かめる
 
-```
-ssh -i /path/to/dir/ci-training.pem ec2-user@{Chef実行サーバーのPrivateIP}
-```
+`空サーバー`に接続できるかSSHコマンドで確認してください。その際`ローカル`からリモートにSSHした際に用いていた鍵ファイルをオプションとして用いる必要があります。<br />
 
-接続できたら以下のコマンドでChefを実行するための準備をおこないます。
+`ci-training.pemをサーバに置く`
+```
+scp -i （scpするために必要な）ci-training.pem （サーバーに置くファイルとしての）ci-training.pem username@{`元サーバー`のpublicIP}:
+```
+`SSHで通信する`
+```
+ssh -i /path/to/dir/ci-training.pem ec2-user@{`空サーバー`のPrivateIP}
+```
+ログイン出来れば、サーバー間の通信は成功です。
+ここでは、単に通信できるかの確認なので、
+#### `元サーバー`でChef実行の準備
+以下のコマンドでChefを実行するための準備をおこないます。
 
 ```
 knife solo prepare -i /path/to/dir/ci-training.pem ec2-user@{Chef実行サーバーのPrivateIP}
