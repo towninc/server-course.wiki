@@ -59,7 +59,8 @@ curl http://169.254.169.254/latest/meta-data/local-ipv4
 scp -i ci-training.pem ci-training.pem username@{元サーバーのpublicIP}:
 ```
 一つ目の`ci-training.pem`はscpを使うためのファイル、二つ目の`ci-training.pem`は`元サーバー`に置くファイルです。（同じ`.pem`ファイルを使っているので分かりづらいですね。）<br />
-`SSHで通信する`
+`元サーバーからSSHで空サーバーに通信する`
+ややこしいのですが、通信できるかを確認したいので、`元サーバー`から以下のようにしてSSHしてみて下さい。
 ```
 ssh -i /path/to/dir/ci-training.pem ec2-user@{空サーバーのPrivateIP}
 ```
