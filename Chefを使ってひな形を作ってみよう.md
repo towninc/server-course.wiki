@@ -22,8 +22,9 @@ http://www.ansible.com/home
 
 ### Chefを実行する環境を作成しよう
 
+#### `元サーバー`にChefで必要なものを入れる
 Chefの使い方は人によって色々ありますが kousoku AWSで使っているやり方で環境を作成します。
-
+まずは、`元サーバー`で以下のコマンドを実行して下さい。
 ```
 yum install ruby21 ruby21-devel make gcc autoconf automake openssl-devel
 alternatives --set ruby /usr/bin/ruby2.1
@@ -34,13 +35,15 @@ cd /usr/local
 echo "ssl_verify_mode  :verify_peer" >> /usr/local/chef-repo/.chef/knife.rb
 ```
 
+#### `空サーバー`を作成する
 Chefはリモートのサーバーに対してサーバーの設定をおこなうツールです。<br />
-もしChefで構築する用のサーバー（Chef実行サーバー）がなかったら社員に作成してもらってください。
+もし空サーバーがなかったら社員さんに作成してもらってください。
 
-Chef実行サーバーにログインし、PrivateIPを取得します。
-
+#### PrivateIPの取得
+前述した通り、Chefを使って`元サーバー`の
+ローカルから`空サーバー`にログインし、PrivateIPを取得します。
 ```
-ssh -i ci-training.pem ec2-user@{Chef実行サーバーのPublicIP}
+ssh -i ci-training.pem ec2-user@{空サーバーの**PublicIP**}
 curl http://169.254.169.254/latest/meta-data/local-ipv4
 ```
 
