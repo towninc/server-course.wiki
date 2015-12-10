@@ -90,35 +90,66 @@ tail /var/log/nginx/error.log
 
 nginxのエラーログを見ることができます。エラーログからどこが問題なのかを見つけてみましょう。
 
-### 課題２：データベースをPercona MySQLに変更して高速化しよう
+### 課題２：データベースをMySQL5.6に変更して高速化しよう
 
 ---
+現状のMySQLのバージョンは
+```
+mysql --version
+```
+で確認できますが、
+```
+yum install mysql
+yum install mysql-server
+```
+で入るバージョンはMySQL5.5です。
 
-Percona MySQLはMySQLの派生プロダクトです。
- 
-通常のMySQLに比べ高負荷時のパフォーマンスに優れているとされています。 
-
-以下の手順でデータベースをMySQLからPercona MySQLに変更してみてください。
+以下の手順でデータベースをMySQL5.5からPercona MySQLに変更してみてください。
 
 ※ バージョンは5.6系にしてください
 
-- MySQLからWordPressのデータベースを出力して保存する（ダンプ）
+- 現在のMySQLにあるWordPressのデータベースを出力して保存する（ダンプ）
 ```
 mysqldump -u root wordpress > dump.sql
 ```
-- MySQLをアンインストールする
+- 現在のMySQLをアンインストールする
 
 参考：http://www.vpswordpress-admindocs.com/wp/trouble/mysql-04
 
-- MySQLのデータが入っているディレクトリを削除する(/var/lib/mysql)
+- 現在のMySQLのデータが入っているディレクトリを削除する(/var/lib/mysql)
 ```
 rm -rf /var/lib/mysql
 ```
-- Percona MySQLをインストールする
+- MySQL5.6をインストールする
+```
+yum install mysql56
+yum install mysql56-server
+```
+により、MySQL5.6をインストール出来ます。
+```
+Error: perl-DBD-MySQL56 conflicts with perl-DBD-MySQL55-4.023-5.23.amzn1.x86_64
+```
+のように5.5のファイルが残っている場合は上記のようなエラーが出るので、
+```
+yum remove perl-DBD-MySQL55-4.023-5.23.amzn1.x86_64
+```
+のように消しましょう。
 
-参考：http://hack.aipo.com/archives/1885/
+- バージョンを確認する
+```
+service mysqld start
+```
+でmysqlを起動させ、
+```
+mysql --version
+```
+でバージョンを確認して見ましょう。
+```
+mysql  Ver 14.14 Distrib 5.6.27, for Linux (x86_64) using  EditLine wrapper
+```
+のように出ていれば大丈夫です。
 
-- Percona MySQLに出力したデータを流し込む
+- MySQL5.6に出力したデータを流し込む
 ```
 mysql
 ```
