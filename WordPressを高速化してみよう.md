@@ -131,7 +131,7 @@ Error: perl-DBD-MySQL56 conflicts with perl-DBD-MySQL55-4.023-5.23.amzn1.x86_64
 ```
 yum remove perl-DBD-MySQL55-4.023-5.23.amzn1.x86_64
 ```
-のように消しましょう。
+のようにして消しましょう。
 
 - バージョンを確認する
 ```
@@ -141,7 +141,7 @@ service mysqld start
 ```
 mysql --version
 ```
-でバージョンを確認して見ましょう。
+でバージョンを確認してみましょう。
 ```
 mysql  Ver 14.14 Distrib 5.6.27, for Linux (x86_64) using  EditLine wrapper
 ```
