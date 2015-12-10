@@ -13,5 +13,3 @@ SSLプロトコルを使用しており、通信内容が暗号化されます�
 英語のサイトになりますが、下記のページからトライアル版の証明書を入手して設定してみましょう。
 
 https://www.comodo.com/e-commerce/ssl-certificates/free-ssl-certificate.php
-
-※使用するドメインはチケットに書いてあります。
