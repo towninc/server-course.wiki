@@ -104,9 +104,7 @@ yum install mysql-server
 ```
 で入るバージョンはMySQL5.5です。
 
-以下の手順でデータベースをMySQL5.5からPercona MySQLに変更してみてください。
-
-※ バージョンは5.6系にしてください
+以下の手順でデータベースをMySQL5.5からMySQL5.6に変更してみてください。
 
 - 現在のMySQLにあるWordPressのデータベースを出力して保存する（ダンプ）
 ```
