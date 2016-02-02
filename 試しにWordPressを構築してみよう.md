@@ -29,7 +29,7 @@ Apache httpd 2.4、PHP 5.4 をインストールして下さい。
 
 ```
 ※ yum install httpd とやると httpd 2.2 がインストールされてしまいます。
-* yum install php とやると php5.3 がインストールされてしまいます。
+※ yum install php とやると php5.3 がインストールされてしまいます。
 ※ phpのインストールはコアの php54 以外にも php54-mysql, php54-mbstring, php54-xml などが必要です。
 ※ httpd-2.2とコンフリクトする場合は yum remove httpd* を実行して古いApacheを削除しましょう
 ```
