@@ -26,8 +26,8 @@ http://www.ansible.com/home
 Chefの使い方は人によって色々ありますが kousoku AWSで使っているやり方で環境を作成します。
 まずは、`元サーバー`で以下のコマンドを実行して下さい。
 ```
-yum install ruby21 ruby21-devel make gcc autoconf automake openssl-devel
-alternatives --set ruby /usr/bin/ruby2.1
+yum install ruby22 ruby22-devel make gcc autoconf automake openssl-devel
+alternatives --set ruby /usr/bin/ruby2.2
 
 gem install --no-ri --no-rdoc chef knife-solo
 cd /usr/local
