@@ -68,17 +68,19 @@ Nginx + PHP-FPM構成でWordPressが正常に動作するよう、設定を行�
 
 * WordPressにWebアクセスして正常に動作することを確認する
 
-設定の仕方は以下を参考にしてみてください。
+### 参考
 
-http://heartbeats.jp/hbblog/2012/04/nginx04.html
+設定ファイルの書き方は、1~3が参考になります。
 
-http://qiita.com/castaneai/items/0d1060823a9d96da3122
+1. http://heartbeats.jp/hbblog/2012/04/nginx04.html
 
-http://webkaru.net/linux/php-fpm-install/
+2. http://www.slideshare.net/ttkzw/nginx-primer
 
-http://www.slideshare.net/ttkzw/nginx-primer
+3. http://shim0mura.hatenadiary.jp/entry/20120110/1326198429
 
-http://shim0mura.hatenadiary.jp/entry/20120110/1326198429
+4. http://qiita.com/castaneai/items/0d1060823a9d96da3122
+
+5. http://webkaru.net/linux/php-fpm-install/
 
 設定ファイルなどの編集を行う際は、vimというエディタを用います。
 
