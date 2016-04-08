@@ -86,7 +86,7 @@ phpがエラーログを出してくれないときはこちらを参考にし�
 
 http://altarf.net/computer/word-press/179
 
-ｐｈｐ-fpm,php FastCGIについて参考にしてください。
+ｐｈｐ fpm,php FastCGIについて参考にしてください。
 
 https://www.nginx.com/resources/wiki/start/topics/examples/phpfcgi/
 
