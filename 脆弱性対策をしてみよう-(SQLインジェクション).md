@@ -80,3 +80,5 @@ if (!$db_selected){
 エスケープではなく、プレースホルダを用いてください。
 
 http://www.websec-room.com/2013/03/03/365
+
+http://blog.verygoodtown.com/2014/04/php-mysql-pdo-placeholder
