@@ -36,6 +36,8 @@ EC2 > Per-Instance Metrics という一覧画面が表示されるはずです�
 
 * http://ash.jp/linux/unyo/06.htm
 
+---
+
 「そもそもCloudWatchってなんなん？」という方向け
 
 CloudWatchは、サーバ管理をする上で不可欠なリソース監視を手軽にできるツールです。
