@@ -36,3 +36,11 @@ EC2 > Per-Instance Metrics という一覧画面が表示されるはずです�
 
 * http://ash.jp/linux/unyo/06.htm
 
+「そもそもCloudWatchってなんなん？」という方向け
+
+CloudWatchは、サーバ管理をする上で不可欠なリソース監視を手軽にできるツールです。
+
+今回の課題であれば、bashなどで監視対象の数値(swap使用率など)をapiを用いてAWSへ送信すればOKです。
+
+書いたスクリプトは、cronで定期実行するよう設定すれば監視スタートです。
+
