@@ -88,7 +88,7 @@ http://altarf.net/computer/word-press/179
 
 ｐｈｐ-fpm,php FastCGIについて参考にしてください。
 
-https://www.nginx.com/resources/wiki/start/topics/examples/phpfcgi/#
+https://www.nginx.com/resources/wiki/start/topics/examples/phpfcgi/
 
 設定ファイルなどの編集を行う際は、vimというエディタを用います。
 
