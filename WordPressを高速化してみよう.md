@@ -78,23 +78,25 @@ Nginx + PHP-FPM構成でWordPressが正常に動作するよう、設定を行�
 
 3. http://shim0mura.hatenadiary.jp/entry/20120110/1326198429
 
+nginxのwordpressの設定テンプレートです。
+
 4. http://qiita.com/castaneai/items/0d1060823a9d96da3122
+
+php-fpmのインストール、設定についてです。
 
 5. http://webkaru.net/linux/php-fpm-install/
 
 phpがエラーログを出してくれないときはこちらを参考にしてみてください。
 
-http://altarf.net/computer/word-press/179
+6. http://altarf.net/computer/word-press/179
 
 php-fpm,php FastCGIについて参考にしてください。
 
-https://www.nginx.com/resources/wiki/start/topics/examples/phpfcgi/
+7. https://www.nginx.com/resources/wiki/start/topics/examples/phpfcgi/
 
-設定ファイルなどの編集を行う際は、vimというエディタを用います。
+設定ファイルなどの編集を行う際は、vimというエディタを用います。vimの操作方法については以下を参考にしてください。
 
-vimの操作方法については以下を参考にしてください。
-
-http://www15.ocn.ne.jp/~tusr/vim/vim_text0.html
+8. http://www15.ocn.ne.jp/~tusr/vim/vim_text0.html
 
 Nginx + PHP-FPMの設定が上手くいかない場合は、以下のコマンドを実行してみてください。
 
