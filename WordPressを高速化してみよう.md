@@ -86,6 +86,10 @@ phpがエラーログを出してくれないときはこちらを参考にし�
 
 http://altarf.net/computer/word-press/179
 
+ｐｈｐ-fpm,php FastCGIについて参考にしてください。
+
+https://www.nginx.com/resources/wiki/start/topics/examples/phpfcgi/#
+
 設定ファイルなどの編集を行う際は、vimというエディタを用います。
 
 vimの操作方法については以下を参考にしてください。
