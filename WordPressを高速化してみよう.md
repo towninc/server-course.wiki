@@ -82,6 +82,10 @@ Nginx + PHP-FPM構成でWordPressが正常に動作するよう、設定を行�
 
 5. http://webkaru.net/linux/php-fpm-install/
 
+phpがエラーログを出してくれないときはこちらを参考にしてみてください。
+
+http://altarf.net/computer/word-press/179
+
 設定ファイルなどの編集を行う際は、vimというエディタを用います。
 
 vimの操作方法については以下を参考にしてください。
