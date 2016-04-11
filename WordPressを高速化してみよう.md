@@ -28,6 +28,9 @@ http://tools.pingdom.com/fpt/
 
 このLoad Timeを短くすることを目標に高速化していきます。
 
+※ pingdomは計測するごとに別の場所からサイトに接続するため、どこから測っているか確認してください
+　（例：Tested from Stockholm, Sweden、など）
+
 ### 課題１：Nginx　+ PHP-FPM構成に変更して高速化しよう
 
 ---
