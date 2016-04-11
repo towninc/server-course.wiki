@@ -10,7 +10,7 @@ https://ja.wordpress.org/
 国内の多くのレンタルサーバーにはWordPressがそのまま使えるオプションが入っていますし、
 実際にCI事業部でもWordPressで作成したサイトの保守・運用を複数行っています。
 
-弊社の[hack.aipo.com](http://hack.aipo.com)というサイトもAWS環境でWordPressをカスタマイズして運用しています。
+弊社の[hacknote.jp](http://hacknote.jp/)というサイトもAWS環境でWordPressをカスタマイズして運用しています。
 
 ### 実際にWordPressをインストールしてみましょう
 
