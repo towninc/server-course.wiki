@@ -168,9 +168,9 @@ mysql  Ver 14.14 Distrib 5.6.27, for Linux (x86_64) using  EditLine wrapper
 
 - MySQL5.6に出力したデータを流し込む
 ```
-mysql
+mysql -uroot
 ```
-でmysqlを起動し、
+でMySQLに接続し、
 ```
 mysql> create database wordpress;
 mysql> GRANT ALL PRIVILEGES ON wordpress.* TO "wpuser"@"localhost" IDENTIFIED BY "himitsu";
