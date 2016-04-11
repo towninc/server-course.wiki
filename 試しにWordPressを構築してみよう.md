@@ -63,14 +63,15 @@ MySQLをインストールし、　
 ```
 service mysqld start
 ```
-```
-mysql
-```
 で起動させてください。
 ```
-mysql >
+mysql -uroot
 ```
-となれば成功です。
+と実行し
+```
+mysql> 
+```
+とMySQLに接続できれば成功です。
 
 #### ４. MySQLの設定
 
