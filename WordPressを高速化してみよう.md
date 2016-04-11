@@ -179,7 +179,7 @@ mysql> FLUSH PRIVILEGES;
 で新しく`wordpress`というデータベースを作成します。
 そして、
 ```
-mysql -uroot -p -Dwordpress < dump.sql
+mysql -uwpuser -p -Dwordpress < dump.sql
 Enter password: (Enter)
 ```
 でバックアップを復元します。
