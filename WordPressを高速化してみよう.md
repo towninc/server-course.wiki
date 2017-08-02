@@ -152,6 +152,11 @@ yum remove perl-DBD-MySQL55-4.023-5.23.amzn1.x86_64
 ```
 のようにして消しましょう。
 
+MySQL5.6はデフォルトでメモリを大量に使うようになってしまっているので以下の設定を追加しましょう。
+```
+table_definition_cache  = 400
+```
+
 - バージョンを確認する
 ```
 service mysqld start
