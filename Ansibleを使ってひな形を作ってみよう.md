@@ -18,7 +18,7 @@ http://www.ansible.com/home
 などがあり、Chefが一番メジャーだったのですがサポートがおわってしまったのでAnsibleを使います。
 
 ### 目的
-多少ややこしいので、結論からいうと`ミドルウェアとかアプリケーションとかインストール済みの今まで使ってきたサーバー（ここでは元サーバーと呼ぶ）`でAnsibleを実行して、`新しい空のサーバー（ここでは空サーバーと呼ぶ）`に元サーバーと同じ環境を構築することです。
+多少ややこしいので、結論からいうと`ミドルウェアとかアプリケーションとかインストール済みの今まで使ってきたサーバー（ここでは元サーバーと呼ぶ）`でAnsibleを実行して、`新しい空のサーバー（ここでは空サーバーと呼ぶ）`に元サーバーと同じ環境(nginxで)を構築することです。
 
 ### Ansibleを実行する環境を作成しよう
 
@@ -76,7 +76,20 @@ ssh -i /path/to/dir/ci-training.pem ec2-user@{空サーバーのPrivateIP}
 
 #### `元サーバー`でAnsible実行の準備
 Ansibleを実行するための準備をおこないます。
-まず鍵ファイルを/root/.ssh/下に移動しましょう。
+まず、接続先の定義をします。次のコマンドで、接続先の定義を記載するディレクトリ及びファイルを作成します。
+```
+mkdir /etc/ansible
+cd /etc/ansible
+touch hosts
+```
+ファイル作成完了後、ファイルの中には次の編集をして下さい。
+
+```
+ [webservers]
+  wordpress
+```
+
+次に、鍵ファイルを/root/.ssh/下に移動しましょう。
 移動したら/root/.ssh/configを作成して以下のように編集してください。
 ```
 Host wordpress
@@ -94,14 +107,14 @@ mkdir /root/ansible-book
 cd /root/ansible-book
 touch wordpress.yml
 ```
-作成できたら以下のように編集してください。
+作成できたら以下のように編集してください。各文章のインデントをずらすとエラーが出ます。
 ```
 - name: Install wordpress
-hosts: all
-remote_user: ec2-user
-
-roles:
-- wordpress
+  hosts: all
+  sudo: yes
+  remote_user: ec2-user
+  roles:
+    - wordpress
 ```
 これを実行したときに上記のrolesに設定したロールの構成ファイルのPlaybookが読み込まれます。
 
@@ -117,7 +130,7 @@ ansible-galaxy init wordpress
 ---
 # tasks file for nginx
 - name: Install nginx
-yum: name=nginx state=present
+  yum: name=nginx state=present
 ```
 これでPlaybookの作成は終了です。
 
@@ -125,13 +138,22 @@ yum: name=nginx state=present
 以下のコマンドで「ansible-book/roles/wordpress/tasks/main.yml」の中に記述した内容が`空サーバー`で実行されます。
 ```
 cd /root/wordpress
-andible-playbook wordpress.yml
+ansible-playbook wordpress.yml
 ```
 
 最後に以下のような表示がされれば、`空サーバー`にnginxがインストールされました。
 ```
-PLAY RECAP *********************************************************************
-wordpress              : ok=1    changed=1    unreachable=0    failed=0 
+PLAY [Install wordpress] *******************************************************************************************************************************************
+
+TASK [Gathering Facts] *********************************************************************************************************************************************
+ok: [wordpress]
+
+TASK [wordpress : Install nginx] ***********************************************************************************************************************************
+changed: [wordpress]
+
+PLAY RECAP *********************************************************************************************************************************************************
+wordpress                  : ok=1    changed=1    unreachable=0    failed=0   
+
 ```
 
 ### 課題：高速化したWordPressをAnsibleで構築してみよう
