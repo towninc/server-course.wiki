@@ -59,13 +59,17 @@ curl http://169.254.169.254/latest/meta-data/local-ipv4
 
 `ci-training.pemを元サーバに置く`
 ```
-scp -i ci-training.pem ci-training.pem username@{元サーバーのpublicIP}:
+scp -i ci-training.pem ci-training.pem username@{元サーバーのpublicIP}:/path/to/dir/
+
+例: scp -i ci-training.pem ci-training.pem ec2-user@192.168.0.1:/tmp/
 ```
 一つ目の`ci-training.pem`はscpを使うための鍵ファイル、二つ目の`ci-training.pem`は`元サーバー`に置く鍵ファイルです。（同じ`.pem`ファイルを使っているので分かりづらいですね。）<br />
 `元サーバーからSSHで空サーバーに通信する` <br />
 ややこしいのですが、通信できるかを確認したいので、`元サーバー`から以下のようにしてSSHしてみて下さい。
 ```
 ssh -i /path/to/dir/ci-training.pem ec2-user@{空サーバーのPrivateIP}
+
+例: ssh -i /tmp/ci-training.pem ec2-user@192.168.0.1
 ```
 ログイン出来れば、サーバー間の通信は成功です。
 ここでは、単に通信できるかを確認したかったので、確認が出来れば`空サーバー`からログアウトして`元サーバー`に戻りましょう。
