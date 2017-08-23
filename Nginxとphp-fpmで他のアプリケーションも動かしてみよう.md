@@ -24,6 +24,7 @@ https://github.com/towninc/server-course/wiki/Web%E3%82%B5%E3%83%BC%E3%83%90%E3%
 まずは必要なソフトをインストールするところから始めてみましょう。<br>
 yum install でいけると思います。<br>
 Zabbixはバージョン3.0 LTSを使用して下さい。<br>
+(ZabbixはPHP5.6以上が奨励になっています。PHP5.6より前のバージョンを使用している場合はバージョンアップが必要です)
 
 nginxとphp-fpmの設定は以下のサイトが参考になります。どのような仕組みなのかを理解しましょう。<br>
 http://qiita.com/kotarella1110/items/634f6fafeb33ae0f51dc<br>
