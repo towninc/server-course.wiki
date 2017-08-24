@@ -27,10 +27,10 @@ AWS の　アクセスキーとシークレットキー(環境構築に必要)�
 * ３世代=新しいものを３つ残す形にしてください
 * AMIを取りたいもののインスタンスIDをソース内に書く形で大丈夫です。
 
-http://qiita.com/Hiroyama-Yutaka/items/9fab02438dc22c0b85ea
-http://qiita.com/Yuki_BB3/items/bf713a5141ea59b741dc
-http://pythonskywalker.hatenablog.com/entry/2016/11/09/230814
-http://boto3.readthedocs.io/en/latest/reference/services/ec2.html
+* http://qiita.com/Hiroyama-Yutaka/items/9fab02438dc22c0b85ea
+* http://qiita.com/Yuki_BB3/items/bf713a5141ea59b741dc
+* http://pythonskywalker.hatenablog.com/entry/2016/11/09/230814
+* http://boto3.readthedocs.io/en/latest/reference/services/ec2.html
 
 # 課題2
 
