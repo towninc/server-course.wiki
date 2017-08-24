@@ -10,9 +10,9 @@ AMI ・・・ Amazon マシンイメージ (AMI) は、ソフトウェア構成 
 python ・・・ プログラミング言語<br><br>
 <br>
 詳しくは下記のURLが参考になるかもしれないです。
-http://backup.hikaq.com/yogo/sedai.html<br>
-http://docs.aws.amazon.com/ja_jp/lambda/latest/dg/welcome.html<br>
-http://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/ec2-instances-and-amis.html<br>
+http://backup.hikaq.com/yogo/sedai.html
+http://docs.aws.amazon.com/ja_jp/lambda/latest/dg/welcome.html
+http://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/ec2-instances-and-amis.html
 
 ## 必要なもの
 AWS の　アクセスキーとシークレットキー(環境構築に必要)　はチケットに記載されているかあるいはもう配置済みかもしれないので確認してみて下さい。
