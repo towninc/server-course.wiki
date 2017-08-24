@@ -28,7 +28,7 @@ http://qiita.com/Yuki_BB3/items/bf713a5141ea59b741dc
 http://pythonskywalker.hatenablog.com/entry/2016/11/09/230814
 http://boto3.readthedocs.io/en/latest/reference/services/ec2.html
 
-#　課題2 
+# 課題2
 
 課題1 で作成した AMI のバックアップがちゃんと取れていてかつ利用可能状態か確認しよう
 
