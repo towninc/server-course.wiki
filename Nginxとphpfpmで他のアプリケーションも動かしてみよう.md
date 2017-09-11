@@ -1,6 +1,6 @@
-
-
 # Nginx + php-fpm + Zabbix 環境を構築しよう
+
+※ 高難度のためダメそうなら飛ばして下さい
 
 Nginx + php-fpmで構成されたWebサーバはWordPressだけでなく他のアプリケーションを動かすことも可能です。
 
