@@ -26,7 +26,7 @@ Certbotというソフトをインストールして適宜設定をしていく�
 <br>
 OS Amazon Linux<br>
 サーバーソフト Apache<br>
-ドメイン　予め割当らているドメインを使用。<br>
+ドメイン　予め割り当てらているドメインを使用。<br>
 <br>
 だと思いますので Certbot のインストールは<br> 
 https://letsencrypt.jp/usage/install-certbot.html#OtherUNIX の　"その他の UNIX 系 OS" を参考にして下さい。<br>
