@@ -13,12 +13,14 @@ SSLプロトコルを使用しており、通信内容が暗号化されます�
 
 まずはSSL証明書が必要なので取得します。  
 今回は無料でSSL証明書が作成可能なLet's Encrypt ( https://letsencrypt.jp/ ) を使用します。
-
 Let's EncryptでのSSL証明書の作成方法は以下を参考にしてください。
 https://letsencrypt.jp/usage/  
 
 Certbotというソフトをインストールして適宜設定をしていく形になります。
 また、SSL証明書の取得に必要なドメインは予め割り当てられているので、そちらを使用して下さい。
+
+
+## ヒント
 
 現在の環境をまとめると
 OS Amazon Linux
