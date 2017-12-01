@@ -29,7 +29,7 @@ OS Amazon Linux<br>
 ドメイン　予め割り当てらているドメインを使用。<br>
 <br>
 だと思いますので Certbot のインストールは<br> 
-https://letsencrypt.jp/usage/install-certbot.html#OtherUNIX の　"その他の UNIX 系 OS" を参考にして下さい。<br>
+https://letsencrypt.jp/usage/install-certbot.html#OtherUNIX の　"その他の UNIX 系 OS" を参考にしてみて下さい。<br>
 <br>
 インストール方法は<br> 
 https://letsencrypt.jp/usage/ の　"Webサーバ（Apache や nginx など）が動作している環境において、FQDN "example.jp" (サブドメイン名:無し) のみに対応する証明書を取得する場合:"  を参考にしてみて下さい。<br>
