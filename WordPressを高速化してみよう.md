@@ -218,4 +218,4 @@ https://developers.google.com/speed/pagespeed/insights/?hl=ja
 
 http://server-setting.info/centos/apache-nginx-6-gzip-use.html
 
-http://tactosh.com/2014/02/nginx-proxy-cache-fastcgi-cache/
+https://qiita.com/master-of-sugar/items/5ac6a1597431468d2583
